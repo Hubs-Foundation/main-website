@@ -13,9 +13,14 @@ async function loadEvent() {
 				let selectedFormName = formSelector.options[formSelector.selectedIndex].text;
 				if (selectedFormName.includes("[No Admin Edit]")) {
 					document.querySelectorAll(".nf-submissions-table span.edit").forEach((editSpan) => {
+						if (!editSpan.children.length) {return}
 						editSpan.children[0].remove();
 						editSpan.textContent = ""
-					}); // remove the button and text from the edit span but leave the span itself otherwise Ninja Forms will error when switching to viewing trashed submissions
+					}); // remove the button and text from the edit span but leave the span itself otherwise Ninja Forms will error when switching to viewing trashed submissions (and so would we when rechecking)
+
+					// while we're on a no admin edit form, continually recheck incase something's brought back the edit buttons (such as switching back from trash view or showing and hiding the submission editing controls)
+					await new Promise(r => setTimeout(r, 300));
+					removeFormEditButtonsForNonEditableForms()
 				}
 			}
 			formSelector.addEventListener("change", (event) => {removeFormEditButtonsForNonEditableForms()}); // handle form changes
