@@ -9,7 +9,7 @@
 
 	function checkForNonEditableFormAndRemoveEditButtons() {
 		try {
-					if (!document.querySelector(".nf-forms-actions select#inspector-select-control-0")) {return;}
+			if (!document.querySelector(".nf-forms-actions select#inspector-select-control-0")) {return;} // this is needed to prevent Safari from erroring out because it fires its load event much earlier than the other browsers
 			const formSelector = document.querySelector(".nf-forms-actions select#inspector-select-control-0");
 			const selectedFormName = formSelector.options[formSelector.selectedIndex].text;
 			if (selectedFormName.includes("[No Admin Edit]")) {
