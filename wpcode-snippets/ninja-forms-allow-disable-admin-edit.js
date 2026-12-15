@@ -9,6 +9,7 @@
 
 	function checkForNonEditableFormAndRemoveEditButtons() {
 		try {
+					if (!document.querySelector(".nf-forms-actions select#inspector-select-control-0")) {return;}
 			const formSelector = document.querySelector(".nf-forms-actions select#inspector-select-control-0");
 			const selectedFormName = formSelector.options[formSelector.selectedIndex].text;
 			if (selectedFormName.includes("[No Admin Edit]")) {
