@@ -7,13 +7,13 @@ function submissionsElementObserverCallback(mutationList, observer) {
 
 function checkForNonEditableFormAndRemoveEditButtons() {
 	try {
-		let formSelector = document.querySelector(".nf-forms-actions select#inspector-select-control-0");
-		let selectedFormName = formSelector.options[formSelector.selectedIndex].text;
+		const formSelector = document.querySelector(".nf-forms-actions select#inspector-select-control-0");
+		const selectedFormName = formSelector.options[formSelector.selectedIndex].text;
 		if (selectedFormName.includes("[No Admin Edit]")) {
-			let submissionsTable = document.querySelector(".nf-submissions-table");
+			const submissionsTable = document.querySelector(".nf-submissions-table");
 			submissionsTable.querySelectorAll("span.edit").forEach((editSpan) => {
 				// remove the button and text (if present) from the edit span but leave the span itself otherwise Ninja Forms will error when switching to viewing trashed submissions (also ensures we won't error when rerun)
-				if (!editSpan.children.length) {return}
+				if (!editSpan.children.length) {return;}
 				editSpan.children[0].remove();
 				editSpan.textContent = ""
 			});
@@ -22,14 +22,14 @@ function checkForNonEditableFormAndRemoveEditButtons() {
 		alert("An error occurred with the Ninja Forms Allow Disable Admin Edit WPCode snippet.  Check the browser console for more details.");
 		console.log(error);
 		document.querySelector("#wpcontent").remove();
-		return
+		return;
 	}
 }
 
 function loadEvent(event) {
 	if (document.querySelector("#nf-submissions-element")) {
 		// set up monitoring for no admin edit forms and perform a check now in case the form has already been loaded (various things may cause the edit buttons to appear, such as the initial form load, switching back from trash view, showing and hiding the submission editing controls, or filtering a form (which changes the submissions without actually changing the underlying form, despite what the form selector says; at least filtering forms doesn't trigger the change event and the URL doesn't get updated), etc., so the following should cover all of our bases)
-		let submissionsElement = document.querySelector("#nf-submissions-element");
+		const submissionsElement = document.querySelector("#nf-submissions-element");
 		submissionsElementObserver = new MutationObserver(submissionsElementObserverCallback)
 		submissionsElementObserver.observe(submissionsElement, {childList: true, subtree: true});
 		checkForNonEditableFormAndRemoveEditButtons();
